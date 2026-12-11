@@ -1,284 +1,128 @@
-
-
-* {
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif;
-
-
-  
+:root {
+  --felt: #1c5844;
+  --cream: #f7efd9;
+  --ink: #332719;
+  --wood: #8b5d31;
+  --gold: #edcb84;
+  --red: #a93435;
 }
 
+* { box-sizing: border-box; }
 
 body {
-  height: 100vh;
-  background-image: linear-gradient(to right top, #9331e0, #793fd9, #6147d1, #4a4cc6, #354eb9, #1f5fc2, #056ec8, #007dcc, #009ee1, #00bfed, #00def1, #5ffbf1);
+  margin: 0;
+  padding: clamp(12px, 3vw, 32px);
+  min-height: 100vh;
+  color: var(--cream);
+  background: radial-gradient(ellipse at top, #287a5c, var(--felt) 50%, #123e31);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.contaner {
+  width: min(100%, 560px);
+  margin-inline: auto;
+  padding: clamp(8px, 2vw, 18px);
   display: flex;
-flex-direction: column;
-
-  overflow: hidden;
-
+  flex-direction: column;
+  gap: 12px;
+  border: 6px solid var(--wood);
+  border-radius: 8px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--gold), 0 12px 25px #09251c66;
 }
 
-
-.contaner{
-margin: auto;
+.details {
+  order: -1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(8px, 3vw, 24px);
 }
+
+.details p { margin: 0; }
+.details .time b { color: var(--red); }
 
 .cards {
-  width: 80vh;
-  height: 80vh;
-  margin: auto;
-
-  display: flex;
-  flex-wrap: wrap;
-  padding: 20px;
-
-  perspective: 1000px;
-
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 1.4vw, 12px);
+  perspective: 1100px;
 }
 
 .card {
-
-  margin: 5px;
   position: relative;
-  transform: scale(1);
+  aspect-ratio: 5 / 7;
+  min-width: 0;
   transform-style: preserve-3d;
-  transition: transform 0.5s;
-
-  width: calc(25% - 10px);
-  height: calc(30% - 10px); 
-}
-
-
-
-.card:active {
-  transform: scale(0.7);
-  transition: transform 0.4s;
-}
-
-.card.flip {
-  transform:rotateY(180deg) ;
-}
-
-.front-card  , .back-card
-  {
-  width: 100%; 
-  height: 100%;
-  padding: 0px;
-  position: absolute;
-  backface-visibility: hidden;
-  }
-
-.front-card {
-  transform: rotateY(180deg);
-
-}
-
-
-
-
-
-
-
-.details{
-
-  display: flex;
-  justify-content: center;
-  margin-bottom: 5px;
-  gap: 20px;
-}
-
-
-
-.details p{
-  font-size: 30px;
-  height: 17px;
-  padding-right: 18px;
-  border-right: 1px solid #ccc;
-}
-.details p span{
-  margin-left: 8px;
-}
-
-.details p b{
-  font-weight: 500;
-}
-
-
-
-
- button:hover{
-  color: #ffffffbe;
-  background: #673AB7;
-}
- button{
+  transition: transform 450ms ease;
   cursor: pointer;
-  font-size: 20px;
-  color: #673AB7;
+  touch-action: manipulation;
+}
+
+.card.flip { transform: rotateY(180deg); }
+
+.front-card,
+.back-card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fffdf6;
+  border-radius: 5px;
+  backface-visibility: hidden;
+  box-shadow: 0 2px 5px #472c1c44;
+}
+
+.front-card { transform: rotateY(180deg); }
+
+button {
+  border: 1px solid transparent;
   border-radius: 4px;
-  padding: 3px 8px;
-  background: #fff;
-  border: 2px solid #673AB7;
-  transition: 0.3s ease;
+  background: var(--red);
+  color: #fff7e8;
+  padding: 8px 12px;
+  font: 700 14px Georgia, serif;
+  cursor: pointer;
 }
 
+button:hover { background: #7e2629; }
+.Reset-btn { margin-inline-start: auto; }
 
-
-@media screen and (max-width: 700px) {
-  .cards{
-    width: 60vh;
-    height: 60vh;
-    margin: auto;
-  }
-  .card .front-card {
-      font-size: 35px;
-  }
-  .card .back-card {
-      font-size: 35px;
-  }
-  .details button:hover{
-    color: #ffffffbe;
-    background: #673AB7;
-  }
-  .details button{
-    height: 40px;
-
-    cursor: pointer;
-    font-size: 25px;
-    color: #673AB7;
-    border-radius: 4px;
-    padding: 3px 8px;
-    background: #fff;
-    border: 2px solid #673AB7;
-    transition: 0.3s ease;
-  }
-  
-}
-
-@media screen and (max-width: 530px) {
-  .cards{
-      height: 300px;
-      width: 300px;
-  }
-  .cards .back-card {
-      font-size: 30px;
-  }
-  .details{
-      margin-top: 10px;
-      padding: 0 15px;
-      height: calc(100% / 4 - 20px);
-  }
-
-  .details p{
-      height: 15px;
-      font-size: 17px;
-      padding-right: 13px;
-  }
-
-  .details button{
-    height: 25px;
-      font-size: 5px;
-      padding: 5px 10px;
-      border: none;
-      color: #fff;
-      background: #f1f0f2;
-  }
-  
-}
-
-
-
-
-
-
-footer{
-
-  width: 200px;
-  height: 200px;
-  margin: auto;
-  display: flex;
-justify-content: center;
-
-padding: 10px;
-}
-
-.F_content{
-  display: flex;
-  justify-content: center;
-  flex-direction: row;
-gap: 30px;
-padding-top: 0px;
-}
-.null{
-  background: none;
-	color: inherit;
-	border: none;
-	padding: 0;
-	font: inherit;
-	cursor: pointer;
-	outline: inherit;
-
-
-}
-
-
-
-
-
-
-
-
-
-
-
-
+footer { margin-top: 16px; }
+.F_content { display: flex; justify-content: center; gap: 8px; }
+.F_content button { display: block; background: var(--cream); }
 
 .modal {
   display: none;
   position: fixed;
-
-  z-index: 1;
-  left: 0;
-  top: 0;
-  width: 100%; 
-  height: 100%; 
-  overflow: auto; 
-  background-color: rgba(0, 0, 0, 0.4); 
+  inset: 0;
+  z-index: 2;
+  padding: min(20vh, 110px) 16px 16px;
+  background: #102e23aa;
 }
+
 .modal-content {
-  display: flex;
-  flex-wrap: wrap;
-  flex-direction: column;
+  position: relative;
+  width: min(100%, 380px);
+  margin-inline: auto;
+  padding: 22px;
+  background: var(--cream);
+  color: var(--ink);
+  border: 4px solid var(--wood);
+  border-radius: 7px;
   text-align: center;
-  background-color: #73cded;
-  
-  margin: auto;
-  padding: 20px;
-  gap:17px ;
-  
-  
-  border: 1px solid #888;
-  width: 80%; 
-  max-width: 500px;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
 }
 
 .close {
-  color: #aaa;
-  float: right;
-  font-size: 40px;
-  font-weight: bold;
-  text-align: start;
+  position: absolute;
+  top: 3px;
+  right: 9px;
+  font-size: 24px;
+  cursor: pointer;
 }
 
-.close:hover,
-.close:focus {
-  color: black;
-  text-decoration: none;
-  cursor: pointer;
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
 }
