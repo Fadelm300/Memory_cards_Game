@@ -12,6 +12,11 @@ let matchedPairs = 0; // Track the number of matched pairs
 const totalPairs = cards.length / 2; // Total number of pairs
 const initialTime = 60; // Initial countdown time
 let timeLeft = initialTime; // Time left for the countdown
+const previewDuration = 3000;
+const board = document.querySelector('.cards');
+const roundStatus = document.getElementById('round-status');
+let previewTimeout;
+let mismatchTimeout;
 
 // Modal elements 
 //pop Message
@@ -21,6 +26,7 @@ const restartButton = document.getElementById('restartButton');
 
 // Declare the flipCard function
 function flipCard() {
+  if (previewTimeout !== undefined) return;
   if (Prevents_flipping) return; // Exit if the board is locked
   if (this === first_Card) return; // Exit if the same card is clicked again
 
@@ -63,7 +69,7 @@ function disableCards() {
 
 function unflipCards() {
   Prevents_flipping = true; // Lock the board to prevent further flips
-  setTimeout(() => {
+  mismatchTimeout = setTimeout(() => {
     first_Card.classList.remove('flip'); // Remove 'flip' class from the first card
     second_Card.classList.remove('flip'); // Remove 'flip' class from the second card
     resetBoard(); // Reset the board state
@@ -91,6 +97,8 @@ cards.forEach(card => card.addEventListener('click', flipCard)); // Attach flipC
 
 // Function to reset the game
 function resetGame() {
+  clearTimeout(mismatchTimeout);
+
   // Flip all cards back to their original position
   cards.forEach(card => card.classList.remove('flip'));
 
@@ -109,6 +117,19 @@ function resetGame() {
 
   // Reset matched pairs count
   matchedPairs = 0;
+  startPreview();
+}
+
+function startPreview() {
+  clearTimeout(previewTimeout);
+  board.classList.add('is-previewing');
+  roundStatus.textContent = 'Memorize the cards — 3 seconds.';
+
+  previewTimeout = setTimeout(() => {
+    board.classList.remove('is-previewing');
+    roundStatus.textContent = 'Find the matching pairs.';
+    previewTimeout = undefined;
+  }, previewDuration);
 }
 
 // Add event listener to the reset button
@@ -182,3 +203,5 @@ window.addEventListener('click', function(event) {
 
 // Restart the game when the restart button is clicked
 restartButton.addEventListener('click', closeModalFunction);
+
+resetGame();

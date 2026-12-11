@@ -43,6 +43,13 @@ body {
 .details p { margin: 0; }
 .details .time b { color: var(--red); }
 
+#round-status {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
 .cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -61,6 +68,12 @@ body {
 }
 
 .card.flip { transform: rotateY(180deg); }
+
+.is-previewing .card {
+  transform: rotateY(180deg);
+  transition: none;
+  cursor: default;
+}
 
 .front-card,
 .back-card {
